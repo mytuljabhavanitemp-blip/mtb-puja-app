@@ -6,6 +6,8 @@ import { getAllPujasAction } from "@/actions/pujas";
 import { getSiteSettingsAction } from "@/actions/settings";
 import { MaintenanceScreen } from "@/components/MaintenanceScreen";
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   const settings = await getSiteSettingsAction();
   if (settings.isMaintenanceMode) {
