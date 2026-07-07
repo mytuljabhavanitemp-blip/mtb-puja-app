@@ -46,8 +46,8 @@ export async function getPujaReviewsAction(pujaId: string) {
     const snapshot = await getDocs(q);
     
     return snapshot.docs
-        .map(d => ({ id: d.id, ...d.data() } as Review))
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        .map((d: any) => ({ id: d.id, ...d.data() } as Review))
+        .sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function getAllVisibleReviewsAction() {
@@ -83,7 +83,7 @@ export async function adminGetAllReviewsAction() {
     
     return snapshot.docs
         .map((d: any) => ({ id: d.id, ...d.data() } as Review))
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        .sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function adminUpdateReviewAction(id: string, updates: Partial<Review>) {

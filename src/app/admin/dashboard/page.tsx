@@ -18,7 +18,7 @@ export default function AdminDashboard() {
     useEffect(() => {
         getAdminStatsAction().then(data => {
             getAllBookingsAction().then(allBookings => {
-                const groupBookings = allBookings.filter(b => b.isGroupPuja);
+                const groupBookings = allBookings.filter((b: any) => b.isGroupPuja);
                 setStats({ ...data, groupParticipations: groupBookings.length });
                 setBookings(allBookings.slice(0, 10)); // Just recent ones
             });

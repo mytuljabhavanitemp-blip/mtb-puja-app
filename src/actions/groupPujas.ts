@@ -65,7 +65,7 @@ export async function getAllGroupPujasAction() {
     try {
         const q = query(collection(db, GROUP_PUJAS_COL), orderBy('scheduledTime', 'asc'));
         const querySnapshot = await getDocs(q);
-        return querySnapshot.docs.map(doc => ({
+        return querySnapshot.docs.map((doc: any) => ({
             id: doc.id,
             ...doc.data()
         })) as GroupPujaEvent[];
@@ -84,7 +84,7 @@ export async function getUpcomingGroupPujasAction() {
             where('status', '==', 'Upcoming')
         );
         const querySnapshot = await getDocs(q);
-        const events = querySnapshot.docs.map(doc => ({
+        const events = querySnapshot.docs.map((doc: any) => ({
             id: doc.id,
             ...doc.data()
         })) as GroupPujaEvent[];
@@ -155,7 +155,7 @@ export async function getGroupPujaBookingsAction(groupPujaId: string) {
             where('groupPujaId', '==', groupPujaId)
         );
         const querySnapshot = await getDocs(q);
-        const bookings = querySnapshot.docs.map(doc => ({
+        const bookings = querySnapshot.docs.map((doc: any) => ({
             id: doc.id,
             ...doc.data()
         })) as Booking[];

@@ -133,7 +133,7 @@ export async function getAllUsersAction() {
     
     return snapshot.docs
         .map((d: any) => ({ id: d.id, ...d.data() } as User))
-        .sort((a, b) => new Date(b.joinedAt).getTime() - new Date(a.joinedAt).getTime());
+        .sort((a: any, b: any) => new Date(b.joinedAt).getTime() - new Date(a.joinedAt).getTime());
 }
 
 export async function adminGetPujasAction() {
