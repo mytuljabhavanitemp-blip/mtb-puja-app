@@ -65,7 +65,7 @@ export async function getAdminBookingsAction() {
     
     return snapshot.docs
         .map((d: any) => ({ id: d.id, ...d.data() } as Booking))
-        .sort((a, b) => new Date(b.bookedAt).getTime() - new Date(a.bookedAt).getTime());
+        .sort((a: any, b: any) => new Date(b.bookedAt).getTime() - new Date(a.bookedAt).getTime());
 }
 
 export async function getAdminUserByIdAction(userId: string) {
