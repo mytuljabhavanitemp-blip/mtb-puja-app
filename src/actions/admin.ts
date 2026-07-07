@@ -43,7 +43,7 @@ export async function getAdminStatsAction() {
     
     // Instead of count(), we fetch all for simplicity right now.
     const blkSnap = await getDocs(bookingsRef);
-    const bookings = blkSnap.docs.map(d => d.data() as Booking);
+    const bookings = blkSnap.docs.map((d: any) => d.data() as Booking);
     
     const usrSnap = await getDocs(usersRef);
     const usersCount = usrSnap.size;
@@ -64,7 +64,7 @@ export async function getAdminBookingsAction() {
     const snapshot = await getDocs(bookingsRef);
     
     return snapshot.docs
-        .map(d => ({ id: d.id, ...d.data() } as Booking))
+        .map((d: any) => ({ id: d.id, ...d.data() } as Booking))
         .sort((a, b) => new Date(b.bookedAt).getTime() - new Date(a.bookedAt).getTime());
 }
 
@@ -119,7 +119,7 @@ export async function getBlockedSlotsAction(date: string) {
     const q = query(blockedSlotsRef, where('date', '==', date));
     const snapshot = await getDocs(q);
 
-    return snapshot.docs.map(d => d.data().slot);
+    return snapshot.docs.map((d: any) => d.data().slot);
 }
 
 export async function getAllBookingsAction() {
@@ -132,7 +132,7 @@ export async function getAllUsersAction() {
     const snapshot = await getDocs(usersRef);
     
     return snapshot.docs
-        .map(d => ({ id: d.id, ...d.data() } as User))
+        .map((d: any) => ({ id: d.id, ...d.data() } as User))
         .sort((a, b) => new Date(b.joinedAt).getTime() - new Date(a.joinedAt).getTime());
 }
 
@@ -140,5 +140,5 @@ export async function adminGetPujasAction() {
     await requireAdmin();
     const pujasRef = collection(db, PUJAS_COL);
     const snapshot = await getDocs(pujasRef);
-    return snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    return snapshot.docs.map((d: any) => ({ id: d.id, ...d.data() }));
 }

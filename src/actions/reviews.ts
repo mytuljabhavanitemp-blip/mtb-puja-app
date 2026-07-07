@@ -60,11 +60,11 @@ export async function getAllVisibleReviewsAction() {
     
     // Create a map for quick puja name lookup
     const pujaNames: Record<string, string> = {};
-    pujaSnapshot.docs.forEach(d => {
+    pujaSnapshot.docs.forEach((d: any) => {
         pujaNames[d.id] = d.data().name || 'Unknown Puja';
     });
 
-    const reviews = reviewSnapshot.docs.map(d => {
+    const reviews = reviewSnapshot.docs.map((d: any) => {
         const data = d.data();
         return {
             id: d.id,
@@ -82,7 +82,7 @@ export async function adminGetAllReviewsAction() {
     const snapshot = await getDocs(reviewsRef);
     
     return snapshot.docs
-        .map(d => ({ id: d.id, ...d.data() } as Review))
+        .map((d: any) => ({ id: d.id, ...d.data() } as Review))
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 

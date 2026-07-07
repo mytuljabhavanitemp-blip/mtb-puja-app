@@ -86,7 +86,7 @@ export async function getUserBookingsAction(phoneNumber: string) {
     const q = query(bookingsRef, where('userId', '==', phoneNumber));
     const snapshot = await getDocs(q);
     
-    const bookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Booking));
+    const bookings = snapshot.docs.map((d: any) => ({ id: d.id, ...d.data() } as Booking));
     
     // Sort reverse chronologically by date/bookedAt (simplest is descending sort in JS for now to match behavior)
     return bookings.sort((a, b) => new Date(b.bookedAt).getTime() - new Date(a.bookedAt).getTime());
@@ -100,7 +100,7 @@ export async function getAvailableSlotsAction(date: string) {
     const blockedSnapshot = await getDocs(qBlocked);
     
     // Return only the slots explicitly blocked by admin
-    return blockedSnapshot.docs.map(d => d.data().slot);
+    return blockedSnapshot.docs.map((d: any) => d.data().slot);
 }
 export async function checkSlotAvailabilityAction(date: string, slot: string) {
     if (!date || !slot) return false;

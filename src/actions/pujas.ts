@@ -28,7 +28,7 @@ export async function getAllPujasAction() {
             pujas.push(initialPuja as Puja); // Safe cast for seeding
         }
     } else {
-        pujas = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Puja));
+        pujas = snapshot.docs.map((d: any) => ({ id: d.id, ...d.data() } as Puja));
     }
     
     return pujas;
