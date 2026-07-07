@@ -53,7 +53,7 @@ export async function getAdminStatsAction() {
     return {
         totalBookings: bookings.length,
         confirmedBookings: confirmedBookings.length,
-        totalRevenue: confirmedBookings.reduce((sum, b) => sum + Number(b.price || 0), 0),
+        totalRevenue: confirmedBookings.reduce((sum: number, b: any) => sum + Number(b.price || 0), 0),
         totalUsers: usersCount
     };
 }
