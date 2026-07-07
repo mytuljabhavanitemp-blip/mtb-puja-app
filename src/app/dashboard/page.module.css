@@ -1,0 +1,205 @@
+.container {
+    padding: 2rem 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2rem;
+    color: var(--color-maroon);
+    margin-bottom: 2rem;
+}
+
+.pendingNotice {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: white;
+    border-radius: 1rem;
+    border: 1px dashed var(--color-border);
+}
+
+.emptyText {
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.bookingCard {
+    background: white;
+    padding: 1.5rem;
+}
+
+.bookingHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.pujaName {
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--color-text-primary);
+}
+
+.status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    text-transform: capitalize;
+    font-weight: 500;
+}
+
+.status.confirmed {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--color-success);
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detailRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.label {
+    color: var(--color-text-secondary);
+}
+
+/* Review Styles */
+.reviewSection {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.reviewBtn {
+    border-color: var(--color-maroon);
+    color: var(--color-maroon);
+}
+
+.reviewBtn:hover {
+    background: var(--color-maroon);
+    color: white;
+}
+
+.reviewForm h4 {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.95rem;
+    color: var(--color-maroon);
+}
+
+.ratingSelect {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.starActive {
+    color: #f5a524;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.starInactive {
+    color: #e2e8f0;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.reviewInput {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: none;
+}
+
+.reviewActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.slotDetails {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.reportingTime {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.cardActions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.tags {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.paidTag {
+    background: #10b981;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.status.pending {
+    background-color: #fff7ed;
+    color: #d97706;
+}
+
+.status.cancelled {
+    background-color: #fce8e6;
+    color: #d93025;
+}
+
+.status.refunded {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+}

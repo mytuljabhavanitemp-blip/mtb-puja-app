@@ -1,0 +1,116 @@
+.section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    color: var(--color-maroon);
+    position: relative;
+}
+
+.title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--color-saffron);
+    border-radius: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.content {
+    padding: 2rem;
+}
+
+.eventTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-maroon);
+    margin-bottom: 1rem;
+}
+
+.countdown {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.timeBox {
+    background: #fff7ed;
+    padding: 0.75rem 0.5rem;
+    border-radius: 12px;
+    min-width: 65px;
+    text-align: center;
+    border: 1px solid #ffedd5;
+}
+
+.timeValue {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--color-saffron);
+}
+
+.timeLabel {
+    font-size: 0.65rem;
+    color: #9a3412;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: #fafafa;
+    border-top: 1px solid #f1f5f9;
+}
+
+.priceRange {
+    font-weight: 500;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-maroon);
+    margin-left: 4px;
+}
+

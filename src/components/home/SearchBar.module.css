@@ -1,0 +1,43 @@
+.container {
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.icon {
+    font-size: 1.2rem;
+    color: #9ca3af;
+    margin-right: 0.75rem;
+}
+
+.input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: #374151;
+    font-family: inherit;
+}
+
+.input::placeholder {
+    color: #9ca3af;
+}
+
+.filterBtn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #f97316;
+    cursor: pointer;
+    padding-left: 0.75rem;
+    border-left: 1px solid #e5e7eb;
+}

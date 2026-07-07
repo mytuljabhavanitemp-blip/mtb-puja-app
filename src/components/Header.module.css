@@ -1,0 +1,254 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 101;
+    /* Above mobile menu */
+}
+
+.logoIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Desktop Nav */
+.desktopNav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.userActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.userMenuContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 150px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    margin-top: 0.5rem;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.userMenuContainer:hover .dropdown {
+    display: flex;
+}
+
+.dropdownVisible {
+    display: flex !important;
+}
+
+.dropdownItem {
+    padding: 0.75rem 1rem;
+    color: var(--color-text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background 0.2s;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.dropdownItem:hover {
+    background: #f8fafc;
+    color: var(--color-orange-bold);
+}
+
+.logoutBtn {
+    color: #ef4444;
+}
+
+.logoutBtn:hover {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.mobileActions {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Nav */
+.mobileNav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-background);
+    padding: calc(var(--header-height) + 2rem) 1.5rem 2rem;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    z-index: 90;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+.mobileNav.open {
+    transform: translateY(0);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 101;
+}
+
+.bar {
+    width: 1.5rem;
+    height: 0.2rem;
+    background: var(--color-text-primary);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: 1px;
+}
+
+.bar.open:first-child {
+    transform: rotate(45deg);
+}
+
+.bar.open:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.bar.open:nth-child(3) {
+    transform: rotate(-45deg);
+}
+
+.link {
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    transition: color 0.2s;
+    font-size: 1rem;
+}
+
+.link:hover {
+    color: var(--color-secondary);
+}
+
+.navBtn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
+
+.iconBtn {
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+@media (max-width: 768px) {
+    .desktopNav {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .mobileActions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        z-index: 101;
+    }
+
+    .mobileUserMenu .dropdown {
+        position: fixed;
+        top: calc(var(--header-height) + 0.5rem);
+        right: 1.5rem;
+        left: 1.5rem;
+        width: auto;
+    }
+
+    .mobileNav {
+        display: flex;
+    }
+
+    .userActions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .link {
+        font-size: 1.2rem;
+        width: 100%;
+        padding: 0.5rem;
+    }
+}

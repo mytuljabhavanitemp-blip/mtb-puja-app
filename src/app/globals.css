@@ -1,0 +1,64 @@
+:root {
+  /* Brand Colors - Professional & Warm */
+  --color-primary: #1e293b;
+  /* Dark Slate / Navy */
+  --color-secondary: #e67e22;
+  /* Refined Saffron/Orange */
+  --color-accent: #f59e0b;
+  /* Amber/Gold */
+  --color-orange-bold: #F97316;
+  /* New Mobile Style Orange */
+  --color-saffron: #f97316;
+  /* Match orange-bold for consistency */
+  --color-maroon: #800000;
+  /* Deep Red for headings */
+  --color-success: #22c55e;
+  /* Green for success states */
+
+  /* Semantic Mappings */
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #4b5563;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: #f3f4f6;
+
+  /* Layout */
+  --header-height: 70px;
+  --border-radius: 16px;
+  /* Increased for card look */
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(226, 232, 240, 0.8);
+  --glass-blur: blur(8px);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  background-image:
+    radial-gradient(at 0% 0%, hsla(33, 100%, 53%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(0, 100%, 25%, 0.05) 0px, transparent 50%);
+  min-height: 100vh;
+  font-family: var(--font-nunito), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}

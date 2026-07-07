@@ -1,0 +1,8 @@
+{
+  "projectUrl": "http://localhost:3000",
+  "bonesDir": "./src/bones",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}

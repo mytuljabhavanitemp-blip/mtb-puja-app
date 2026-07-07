@@ -1,0 +1,62 @@
+.calendar {
+    padding: 1rem;
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.monthTitle {
+    font-weight: 600;
+    color: var(--color-maroon);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.dayLabel {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+    transition: all 0.2s;
+}
+
+.day:hover:not(.disabled) {
+    background-color: var(--color-background);
+    color: var(--color-maroon);
+}
+
+.selected {
+    background-color: var(--color-saffron) !important;
+    color: white !important;
+}
+
+.disabled {
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.today {
+    border: 1px solid var(--color-saffron);
+}

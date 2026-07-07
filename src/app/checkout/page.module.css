@@ -1,0 +1,306 @@
+.container {
+    padding: 2rem 1rem;
+    min-height: calc(100vh - var(--header-height));
+    background: #fdfbf7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    animation: slideUp 0.3s ease-out;
+}
+
+.header {
+    background: linear-gradient(135deg, #1e3a8a, #172554);
+    color: white;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+}
+
+.logoIcon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.headerTitle {
+    font-family: serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.headerSubtitle {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.body {
+    padding: 2rem;
+}
+
+.sectionTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-maroon);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dakshinaSection {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.dakshinaGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 480px) {
+    .dakshinaGrid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.35rem;
+    }
+}
+
+.dakshinaBtn {
+    padding: 0.4rem 0.1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dakshinaBtn:hover {
+    border-color: var(--color-saffron);
+    background: #fffcf0;
+}
+
+.dakshinaBtnActive {
+    border-color: var(--color-saffron);
+    background: #fff7ed;
+    color: var(--color-maroon);
+    box-shadow: 0 0 0 2px var(--color-saffron);
+}
+
+.customInputWrapper {
+    margin-top: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.currencyIcon {
+    position: absolute;
+    left: 1rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.customInput {
+    width: 100%;
+    padding: 0.6rem 0.75rem 0.6rem 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.customInput:focus {
+    border-color: var(--color-maroon);
+}
+
+.noThanksBtn {
+    grid-column: span 1;
+    background: none;
+    border: 1px dashed #cbd5e1;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+.noThanksBtn:hover {
+    background: #f1f5f9;
+}
+
+.noThanksBtnActive {
+    background: #f1f5f9;
+    border-style: solid;
+    border-color: #94a3b8;
+    color: #334155;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.value {
+    font-weight: 600;
+    color: #0f172a;
+    text-align: right;
+}
+
+.divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 1.5rem 0;
+}
+
+.totalLabel {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.totalValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.payButton {
+    background: #1e3a8a;
+    color: white;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 1rem;
+}
+
+.payButton:hover {
+    background: #172554;
+}
+
+.payButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.secureFooter {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.mockOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.mockModal {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.mockHeader {
+    background: #1e293b;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.mockHeader h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.mockBody {
+    padding: 2rem;
+    text-align: center;
+}
+
+.error {
+    text-align: center;
+    color: #ef4444;
+    padding: 2rem;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    color: #64748b;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slotValue {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.reportingTime {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+}

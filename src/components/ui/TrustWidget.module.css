@@ -1,0 +1,64 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 1rem 0;
+}
+
+.avatarGroup {
+    display: flex;
+    padding-right: 0.75rem;
+    border-right: 1px solid #d1d5db; /* divide-x divide-gray-300 */
+}
+
+/* Negative margin equivalent to -space-x-3 */
+.avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 2px solid white;
+    transition: transform 0.2s;
+    object-fit: cover;
+    margin-left: -0.75rem; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.avatar:hover {
+    transform: translateY(-4px);
+    z-index: 10 !important;
+}
+
+.avatar:first-child {
+    margin-left: 0;
+}
+
+.ratingSection {
+    padding-left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stars {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+}
+
+.ratingValue {
+    color: #4b5563; /* text-gray-600 */
+    font-weight: 500;
+    margin-left: 0.5rem;
+}
+
+.trustText {
+    font-size: 0.875rem; /* text-sm */
+    color: #6b7280; /* text-gray-500 */
+    margin-top: 0.15rem;
+}
+
+.trustCount {
+    font-weight: 600;
+    color: #1f2937; /* text-gray-800 */
+}
