@@ -48,7 +48,7 @@ export async function getAdminStatsAction() {
     const usrSnap = await getDocs(usersRef);
     const usersCount = usrSnap.size;
 
-    const confirmedBookings = bookings.filter(b => b.status === 'confirmed');
+    const confirmedBookings = bookings.filter((b: any) => b.status === 'confirmed');
 
     return {
         totalBookings: bookings.length,
