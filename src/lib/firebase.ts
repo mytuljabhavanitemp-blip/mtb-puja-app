@@ -36,58 +36,73 @@ if (typeof window === 'undefined') {
     } catch (e) { }
 }
 
+function getSeedData() {
+    return {
+        pujas: [
+            { id: '1', name: 'Satyanarayan Puja', description: 'Seek blessings for prosperity with Satyanarayan Katha.', price: 2100, duration: '2-3 hours', imageId: 'satyanarayan', sortOrder: 0 },
+            { id: '2', name: 'Ganesh Puja', description: 'Begin new ventures with blessings of Lord Ganesha.', price: 1500, duration: '1-2 hours', imageId: 'ganesh', sortOrder: 1 },
+            { id: '3', name: 'Griha Pravesh', description: 'Consecrate your new home with traditional rituals.', price: 5100, duration: '3-4 hours', imageId: 'griha-pravesh', sortOrder: 2 },
+            { id: '4', name: 'Rudra Abhishek', description: 'Appease Lord Shiva for health and protection.', price: 3100, duration: '2 hours', imageId: 'rudra', sortOrder: 3 }
+        ],
+        groupPujas: [{
+            id: "sample-puja", title: "Grand Tuljabhavani Abhishek & Aarti", subtitle: "Sunday Special Abhishek",
+            description: "Participate in the auspicious Grand Tuljabhavani Abhishek.",
+            imageUrl: "https://images.unsplash.com/photo-1608976478546-4c4db3cc688a?auto=format&fit=crop&w=800&q=80",
+            scheduledTime: "2026-12-31T18:30:00.000Z", status: "Upcoming", badgeText: "Sunday Special",
+            location: "Tuljapur Temple, Maharashtra", participantCount: "4,50,000+",
+            templeInfo: { name: "Tuljabhavani Mandir", description: "One of the 51 Shakti Peethas.", imageUrl: "https://images.unsplash.com/photo-1608976478546-4c4db3cc688a?auto=format&fit=crop&w=800&q=80" },
+            benefits: [
+                { title: "Prosperity", description: "Remove financial blockages.", icon: "Coins" },
+                { title: "Health & Peace", description: "Heal physical ailments.", icon: "Heart" },
+                { title: "Protection", description: "Shield from negative energies.", icon: "Shield" }
+            ],
+            process: [
+                { title: "Sankalp", description: "Your name and gotra are chanted." },
+                { title: "Abhishek", description: "Panchamrut abhishek with mantras." },
+                { title: "Aarti & Blessings", description: "Maha Aarti and blessings." }
+            ],
+            packages: [
+                { name: "Basic Family Pack", price: 501, description: "Sankalp and Puja for one family member." },
+                { name: "Grand Devotee Pack", price: 1101, description: "Personal Sankalp, Abhishek, Prasad." }
+            ],
+            faqs: [
+                { id: "q1", question: "Will my name be chanted?", answer: "Yes." },
+                { id: "q2", question: "How do I watch the recording?", answer: "Link in your account." }
+            ]
+        }],
+        heroSlides: [],
+        settings: [
+            { id: "generalConfig", isMaintenanceMode: false, isBookingsClosed: false, pujariName: "Dhanraj Karde-Patil", showNotice: true, noticeText: "Welcome to myTuljabhavani!" },
+            { id: "paymentConfig", isEnabled: false, activeGateway: "razorpay", razorpay: { keyId: "", keySecret: "" } }
+        ],
+        bookings: [], reviews: [], users: [], blockedSlots: []
+    };
+}
+
+let memoryDb: any = null;
+
 function readLocalDb() {
-    if (!fs || !fs.existsSync) return {};
+    if (!fs || !fs.existsSync) return getSeedData();
     if (!fs.existsSync(dbPath)) {
-        const seedData = {
-            pujas: [
-                { id: '1', name: 'Satyanarayan Puja', description: 'Seek blessings for prosperity and well-being with the divine Satyanarayan Katha.', price: 2100, duration: '2-3 hours', imageId: 'satyanarayan', sortOrder: 0 },
-                { id: '2', name: 'Ganesh Puja', description: 'Begin new ventures with the blessings of Lord Ganesha, the remover of obstacles.', price: 1500, duration: '1-2 hours', imageId: 'ganesh', sortOrder: 1 },
-                { id: '3', name: 'Griha Pravesh', description: 'Consecrate your new home with traditional rituals for peace and happiness.', price: 5100, duration: '3-4 hours', imageId: 'griha-pravesh', sortOrder: 2 },
-                { id: '4', name: 'Rudra Abhishek', description: 'Appease Lord Shiva with the powerful Rudra Abhishek for health and protection.', price: 3100, duration: '2 hours', imageId: 'rudra', sortOrder: 3 }
-            ],
-            groupPujas: [{
-                id: "sample-puja", title: "Grand Tuljabhavani Abhishek & Aarti", subtitle: "Sunday Special Abhishek",
-                description: "Participate in the auspicious Grand Tuljabhavani Abhishek and seek divine blessings for health, wealth, and prosperity.",
-                imageUrl: "https://images.unsplash.com/photo-1608976478546-4c4db3cc688a?auto=format&fit=crop&w=800&q=80",
-                scheduledTime: "2026-12-31T18:30:00.000Z", status: "Upcoming", badgeText: "Sunday Special",
-                location: "Tuljapur Temple, Maharashtra", participantCount: "4,50,000+",
-                templeInfo: { name: "Tuljabhavani Mandir", description: "The historic Tuljabhavani Temple is situated in Tuljapur. It is one of the 51 Shakti Peethas.", imageUrl: "https://images.unsplash.com/photo-1608976478546-4c4db3cc688a?auto=format&fit=crop&w=800&q=80" },
-                benefits: [
-                    { title: "Prosperity", description: "Attract wealth, success, and remove financial blockages.", icon: "Coins" },
-                    { title: "Health & Peace", description: "Heal physical ailments and bring peace of mind.", icon: "Heart" },
-                    { title: "Protection", description: "Shield yourself from negative energies.", icon: "Shield" }
-                ],
-                process: [
-                    { title: "Sankalp", description: "The priests will chant your name and gotra during Sankalp." },
-                    { title: "Abhishek", description: "Panchamrut abhishek with sacred mantras." },
-                    { title: "Aarti & Blessings", description: "Maha Aarti followed by blessings." }
-                ],
-                packages: [
-                    { name: "Basic Family Pack", price: 501, description: "Sankalp and Puja for one family member." },
-                    { name: "Grand Devotee Pack", price: 1101, description: "Personal Sankalp, Abhishek, Prasad." }
-                ],
-                faqs: [
-                    { id: "q1", question: "Will my name be chanted?", answer: "Yes." },
-                    { id: "q2", question: "How do I watch the recording?", answer: "A link will be in your account." }
-                ]
-            }],
-            heroSlides: [],
-            settings: [
-                { id: "generalConfig", isMaintenanceMode: false, isBookingsClosed: false, pujariName: "Dhanraj Karde-Patil", showNotice: true, noticeText: "Welcome to myTuljabhavani - Your Gateway to Devotion!" },
-                { id: "paymentConfig", isEnabled: false, activeGateway: "razorpay", razorpay: { keyId: "", keySecret: "" } }
-            ],
-            bookings: [], reviews: [], users: [], blockedSlots: []
-        };
-        fs.writeFileSync(dbPath, JSON.stringify(seedData, null, 2), 'utf-8');
-        return seedData;
+        try {
+            fs.writeFileSync(dbPath, JSON.stringify(getSeedData(), null, 2), 'utf-8');
+        } catch (e) {
+            // Read-only filesystem (Vercel serverless) — use in-memory copy
+            if (!memoryDb) memoryDb = getSeedData();
+            return memoryDb;
+        }
+        return getSeedData();
     }
-    try { return JSON.parse(fs.readFileSync(dbPath, 'utf-8')); } catch (e) { return {}; }
+    try { return JSON.parse(fs.readFileSync(dbPath, 'utf-8')); } catch (e) { return getSeedData(); }
 }
 
 function writeLocalDb(data: any) {
-    if (!fs || !fs.writeFileSync) return;
-    fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), 'utf-8');
+    if (!fs || !fs.writeFileSync) { memoryDb = data; return; }
+    try {
+        fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), 'utf-8');
+    } catch (e) {
+        memoryDb = data;
+    }
 }
 
 // Wrapper function exports
